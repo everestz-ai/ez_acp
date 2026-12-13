@@ -1,8 +1,5 @@
 # ez_agent
 
-[![CI](https://github.com/everestz-ai/ez_agent/actions/workflows/ci.yml/badge.svg)](https://github.com/everestz-ai/ez_agent/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
 Drive the official [Claude Code](https://claude.com/product/claude-code) and
 [Codex](https://openai.com/codex/) CLIs on the user's machine over JSON-lines
 IPC — with the user's own login, kept entirely inside those CLIs.
