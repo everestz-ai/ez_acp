@@ -1,0 +1,20 @@
+name: ez_agent
+description: Drive the official Claude Code and Codex CLIs locally over JSON-lines IPC, with user login kept inside the CLIs.
+version: 0.1.0
+# repository: https://github.com/<owner>/ez_agent
+
+topics:
+  - cli
+  - ai
+  - agents
+  - ipc
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  path: ^1.9.1
+
+dev_dependencies:
+  test: ^1.25.6
+  very_good_analysis: ^11.0.0
