@@ -23,6 +23,11 @@ class CodexAgent({
   Duration discoveryTimeout = const Duration(seconds: 40),
 }) implements LocalAgent {
   /// Creates a client without starting a model turn.
+  ///
+  /// [root] is the workspace the CLI runs in. [executable] defaults to
+  /// `codex.exe` on Windows and `codex` elsewhere. [startProcess] exists
+  /// for tests (inject a fake process); production code should leave it
+  /// null. Both timeouts must be positive.
   this {
     if (rpcTimeout <= Duration.zero || discoveryTimeout <= Duration.zero) {
       throw ArgumentError('Codex timeouts must be positive.');

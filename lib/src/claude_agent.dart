@@ -20,6 +20,11 @@ typedef ClaudeProcessStarter = Future<Process> Function(
 /// directory and permission modes are not an operating-system sandbox.
 class ClaudeAgent implements LocalAgent {
   /// Creates an adapter without starting a model turn.
+  ///
+  /// [root] is the workspace the CLI runs in. [starter] exists for tests
+  /// (inject a fake process); production code should leave it null.
+  /// [executable] defaults to `claude.exe` on Windows and `claude`
+  /// elsewhere. All timeouts must be positive.
   new({
     required String root,
     ClaudeProcessStarter? starter,
@@ -38,6 +43,16 @@ class ClaudeAgent implements LocalAgent {
            executable ?? (Platform.isWindows ? 'claude.exe' : 'claude') {
     if (maxLineBytes < 256 || maxSessions < 1) {
       throw ArgumentError('Invalid Claude process limits.');
+    }
+    if ([
+      startupTimeout,
+      discoveryTimeout,
+      controlTimeout,
+      turnTimeout,
+      approvalTimeout,
+      shutdownTimeout,
+    ].any((timeout) => timeout <= Duration.zero)) {
+      throw ArgumentError('Claude timeouts must be positive.');
     }
     // Batch shims introduce cmd.exe expansion even with runInShell disabled.
     if (Platform.isWindows &&

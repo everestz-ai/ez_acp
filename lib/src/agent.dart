@@ -1,8 +1,17 @@
 import 'package:ez_agent/agents.dart';
 
 /// Structured interface to an unmodified, locally authenticated coding CLI.
+///
+/// Implementations are safe to drive from a single isolate. [events] is a
+/// broadcast stream with no replay: subscribe before calling [send].
+/// Methods throw [ArgumentError] for invalid arguments and [StateError]
+/// when the runtime is busy, unavailable, or disposed. Errors never carry
+/// CLI stderr, credentials, or account details.
 abstract interface class LocalAgent {
   /// The session-scoped notifications from this runtime.
+  ///
+  /// Broadcast, without replay. Events for other sessions are not filtered
+  /// out; route on [AgentEvent.sessionId].
   Stream<AgentEvent> get events;
 
   /// Discovers authentication readiness and available models.

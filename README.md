@@ -1,8 +1,19 @@
 # ez_agent
 
+[![CI](https://github.com/everestz-ai/ez_agent/actions/workflows/ci.yml/badge.svg)](https://github.com/everestz-ai/ez_agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Drive the official [Claude Code](https://claude.com/product/claude-code) and
 [Codex](https://openai.com/codex/) CLIs on the user's machine over JSON-lines
 IPC — with the user's own login, kept entirely inside those CLIs.
+
+- **No credential handling.** This package contains no code that reads,
+  copies, stores, or logs CLI credentials or account details.
+- **Two ways to embed.** Run the JSON-lines host as a subprocess, or drive
+  `ClaudeAgent` / `CodexAgent` in-process behind one `LocalAgent` interface.
+- **Hardened by default.** Vendor CLIs start without a shell (native `.exe`
+  only on Windows), stdout carries only protocol frames, and processes,
+  sessions, lines, and timeouts are all bounded.
 
 > **Not affiliated.** `ez_agent` is an independent project and is not
 > affiliated with, sponsored, or endorsed by Anthropic or OpenAI. Claude Code
@@ -16,7 +27,18 @@ dependencies:
   ez_agent: ^0.1.0
 ```
 
-Requires Dart `^3.14.0`.
+Until the first pub.dev release, depend on the repository directly:
+
+```yaml
+dependencies:
+  ez_agent:
+    git:
+      url: https://github.com/everestz-ai/ez_agent.git
+```
+
+Requires Dart `^3.14.0`. Host adapters need a platform with `dart:io`
+process support (Linux, macOS, Windows — not web); the IPC models in
+`agents.dart` are platform-independent.
 
 ## Entry points
 
@@ -48,8 +70,11 @@ Future<void> main() async {
 }
 ```
 
-Or embed the host in-process: construct `ClaudeAgent` / `CodexAgent`, call
-`catalog()` to discover readiness and models, then `send(...)` turns.
+Or embed an adapter in-process (see `example/embedded.dart`): construct
+`ClaudeAgent` / `CodexAgent`, call `catalog()` to discover readiness and
+models, pick an `AgentSelection`, `send(...)` a turn, and listen to
+`agent.events` for `text`, `approval`, `complete`, and other events.
+Always `dispose()` the adapter when you are done with it.
 
 ### Wire protocol
 
@@ -79,12 +104,22 @@ renamed or removed.
 ## Development
 
 ```bash
+dart pub get
 dart format .
 dart analyze
 dart test
 ```
 
-Tests inject fake process starters and never start real CLIs.
+Tests inject fake process starters and never start real CLIs. CI runs
+exactly these checks (plus `dart pub publish --dry-run`) on Linux,
+Windows, and macOS. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
+project's ground rules.
+
+## Security
+
+Please report vulnerabilities privately as described in
+[SECURITY.md](SECURITY.md) — never in a public issue, and never with real
+credentials or prompt contents attached.
 
 ## License
 
