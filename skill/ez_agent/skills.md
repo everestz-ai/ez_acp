@@ -1,5 +1,5 @@
 ---
-name: ez_agent
+name: ez-agent
 description: Use whenever someone wants to add local Claude Code or Codex agents to a Dart or Flutter app, drive the official `claude`/`codex` CLIs from Dart, integrate `ez_agent` (ClaudeAgent, CodexAgent, LocalAgent, runAgentHost, AgentHost), choose AgentAccess or AgentMode, handle agent events/approvals/catalogs/model selection, or debug a runtime that reports "not ready". Use it even if the user only says "let my app talk to Claude locally" or "run Codex inside my app" without naming the package.
 compatibility: Dart ^3.14.0 (>=3.14.0 <4.0.0); the official claude and/or codex CLI installed and signed in on the machine that runs the host. Host adapters require dart:io (desktop/CLI platforms, not web).
 license: MIT
