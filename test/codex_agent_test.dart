@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:ez_agent/agents.dart';
-import 'package:ez_agent/src/codex_agent.dart';
+import 'package:ez_acp/agents.dart';
+import 'package:ez_acp/src/codex_agent.dart';
 import 'package:test/test.dart';
 
 const _selection = AgentSelection(

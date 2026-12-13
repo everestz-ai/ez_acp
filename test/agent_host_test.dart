@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:ez_agent/agents.dart';
-import 'package:ez_agent/src/agent.dart';
-import 'package:ez_agent/src/agent_host.dart';
+import 'package:ez_acp/agents.dart';
+import 'package:ez_acp/src/agent.dart';
+import 'package:ez_acp/src/agent_host.dart';
 import 'package:test/test.dart';
 
 void main() {

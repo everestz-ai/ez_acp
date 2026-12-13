@@ -1,21 +1,21 @@
 ---
-name: ez-agent
-description: Use whenever someone wants to add local Claude Code or Codex agents to a Dart or Flutter app, drive the official `claude`/`codex` CLIs from Dart, integrate `ez_agent` (ClaudeAgent, CodexAgent, LocalAgent, runAgentHost, AgentHost), choose AgentAccess or AgentMode, handle agent events/approvals/catalogs/model selection, or debug a runtime that reports "not ready". Use it even if the user only says "let my app talk to Claude locally" or "run Codex inside my app" without naming the package.
+name: ez-acp
+description: Use whenever someone wants to add local Claude Code or Codex agents to a Dart or Flutter app, drive the official `claude`/`codex` CLIs from Dart, integrate `ez_acp` (ClaudeAgent, CodexAgent, LocalAgent, runAgentHost, AgentHost), choose AgentAccess or AgentMode, handle agent events/approvals/catalogs/model selection, or debug a runtime that reports "not ready". Use it even if the user only says "let my app talk to Claude locally" or "run Codex inside my app" without naming the package.
 compatibility: Dart ^3.14.0 (>=3.14.0 <4.0.0); the official claude and/or codex CLI installed and signed in on the machine that runs the host. Host adapters require dart:io (desktop/CLI platforms, not web).
 license: MIT
 ---
 
-# ez_agent — Skills Guide
+# ez_acp — Skills Guide
 
 Guide for coding agents helping **application developers** integrate
-`ez_agent` into their own Dart or Flutter app. Use it to choose an
+`ez_acp` into their own Dart or Flutter app. Use it to choose an
 integration pattern, write correct client/host code, and explain
 behavior to the end user. Maintainer constraints for working *on*
-`ez_agent` itself are in the appendix at the end.
+`ez_acp` itself are in the appendix at the end.
 
-## What ez_agent is (and is not)
+## What ez_acp is (and is not)
 
-`ez_agent` drives the official
+`ez_acp` drives the official
 [Claude Code](https://claude.com/product/claude-code) and
 [Codex](https://openai.com/codex/) CLIs **already installed and signed
 in on the user's machine**, over JSON-lines IPC or directly in-process,
@@ -36,16 +36,16 @@ using the user's own login.
 
   ```yaml
   dependencies:
-    ez_agent: ^0.1.0
+    ez_acp: ^0.1.0
   ```
 
   Until the first pub.dev release, use the git dependency instead:
 
   ```yaml
   dependencies:
-    ez_agent:
+    ez_acp:
       git:
-        url: https://github.com/everestz-ai/ez_agent.git
+        url: https://github.com/everestz-ai/ez_acp.git
   ```
 
 - The official `claude` (Claude Code) and/or `codex` (Codex) CLI
@@ -61,8 +61,8 @@ using the user's own login.
 
 | Import | Use for |
 | --- | --- |
-| `package:ez_agent/agents.dart` | IPC models only: `AgentRuntime`, `AgentModel`, `AgentCatalog`, `AgentSelection`, `AgentAccess`, `AgentMode`, `AgentEvent`, `ezAgentVersion`, `customModelId`. No I/O; safe to import in UI code (including Flutter) that never starts a CLI. Models are value objects with field-wise `==`/`hashCode`. |
-| `package:ez_agent/host.dart` | Host runtime **on the machine that runs the CLIs**: `runAgentHost`, `AgentHost`, `LocalAgent`, `ClaudeAgent`, `CodexAgent`. Requires `dart:io`. |
+| `package:ez_acp/agents.dart` | IPC models only: `AgentRuntime`, `AgentModel`, `AgentCatalog`, `AgentSelection`, `AgentAccess`, `AgentMode`, `AgentEvent`, `ezAcpVersion`, `customModelId`. No I/O; safe to import in UI code (including Flutter) that never starts a CLI. Models are value objects with field-wise `==`/`hashCode`. |
+| `package:ez_acp/host.dart` | Host runtime **on the machine that runs the CLIs**: `runAgentHost`, `AgentHost`, `LocalAgent`, `ClaudeAgent`, `CodexAgent`. Requires `dart:io`. |
 
 The typical app split: UI/client code imports `agents.dart` and talks
 IPC; a sidecar process (or the CLI app itself) imports `host.dart`.
@@ -74,7 +74,7 @@ Write a small entrypoint that runs the host for one workspace root:
 ```dart
 import 'dart:io';
 
-import 'package:ez_agent/host.dart';
+import 'package:ez_acp/host.dart';
 
 Future<void> main() async {
   exitCode = await runAgentHost(Directory.current.path);
@@ -123,8 +123,8 @@ For a Dart CLI/desktop app, drive an adapter directly (see
 import 'dart:async';
 import 'dart:io';
 
-import 'package:ez_agent/agents.dart';
-import 'package:ez_agent/host.dart';
+import 'package:ez_acp/agents.dart';
+import 'package:ez_acp/host.dart';
 
 Future<void> main() async {
   final agent = ClaudeAgent(root: Directory.current.path); // or CodexAgent(...)
@@ -267,7 +267,7 @@ installed, signed-in CLIs and subscriptions.
 
 ---
 
-## Appendix — for ez_agent maintainers (not end users)
+## Appendix — for ez_acp maintainers (not end users)
 
 Hard constraints when changing this package:
 
@@ -281,11 +281,11 @@ Hard constraints when changing this package:
   session/request caps, startup/discovery/turn/approval timeouts
   (all Claude timeouts must be positive). Pending approvals are
   denied when a session stops.
-- Codex `clientInfo` stays generic (`ez_agent` + `ezAgentVersion`,
+- Codex `clientInfo` stays generic (`ez_acp` + `ezAcpVersion`,
   kept in sync with `pubspec.yaml` by a test).
 - Tests inject fake starters (`ClaudeProcessStarter` /
   `CodexProcessStarter`) — never real CLIs, except the opt-in
-  `EZ_AGENT_TEST_CLAUDE_CATALOG=1 dart test`. Keep the `secret-token`
+  `EZ_ACP_TEST_CLAUDE_CATALOG=1 dart test`. Keep the `secret-token`
   redaction tests.
 - Verify before committing: `dart format .`, `dart analyze`,
   `dart test` (see `CONTRIBUTING.md`).

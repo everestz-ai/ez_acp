@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:ez_agent/agents.dart';
-import 'package:ez_agent/src/agent.dart';
+import 'package:ez_acp/agents.dart';
+import 'package:ez_acp/src/agent.dart';
 import 'package:path/path.dart' as p;
 
 /// Starts the official CLI with piped standard streams, without a shell.

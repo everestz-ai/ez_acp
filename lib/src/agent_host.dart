@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:ez_agent/agents.dart';
-import 'package:ez_agent/src/agent.dart';
-import 'package:ez_agent/src/claude_agent.dart';
-import 'package:ez_agent/src/codex_agent.dart';
+import 'package:ez_acp/agents.dart';
+import 'package:ez_acp/src/agent.dart';
+import 'package:ez_acp/src/claude_agent.dart';
+import 'package:ez_acp/src/codex_agent.dart';
 
 /// Local-only structured IPC. No socket, backend, or credential forwarding.
 Future<int> runAgentHost(String root) async {

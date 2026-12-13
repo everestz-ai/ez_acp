@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:ez_agent/agents.dart';
-import 'package:ez_agent/host.dart';
+import 'package:ez_acp/agents.dart';
+import 'package:ez_acp/host.dart';
 
 /// In-process usage: drive Claude Code directly, without the host process.
 ///

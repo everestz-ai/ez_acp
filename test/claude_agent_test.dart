@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:ez_agent/agents.dart';
-import 'package:ez_agent/src/claude_agent.dart';
+import 'package:ez_acp/agents.dart';
+import 'package:ez_acp/src/claude_agent.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
@@ -1558,7 +1558,7 @@ void main() {
         await installed.dispose();
       }
     },
-    skip: Platform.environment['EZ_AGENT_TEST_CLAUDE_CATALOG'] != '1',
+    skip: Platform.environment['EZ_ACP_TEST_CLAUDE_CATALOG'] != '1',
   );
 }
 

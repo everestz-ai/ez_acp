@@ -1,14 +1,15 @@
-name: ez_agent
+name: ez_acp
 description: Drive the official Claude Code and Codex CLIs locally over JSON-lines IPC, with user login kept inside the CLIs.
 version: 0.1.0
-repository: https://github.com/everestz-ai/ez_agent
-issue_tracker: https://github.com/everestz-ai/ez_agent/issues
+repository: https://github.com/everestz-ai/ez_acp
+issue_tracker: https://github.com/everestz-ai/ez_acp/issues
 
 topics:
   - cli
   - ai
   - agents
   - ipc
+  - acp
 
 platforms:
   linux:

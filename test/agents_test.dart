@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:ez_agent/agents.dart';
-import 'package:ez_agent/host.dart';
+import 'package:ez_acp/agents.dart';
+import 'package:ez_acp/host.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -199,7 +199,7 @@ void main() {
     });
   });
 
-  test('ezAgentVersion matches pubspec.yaml', () {
+  test('ezAcpVersion matches pubspec.yaml', () {
     final pubspec = File('pubspec.yaml');
     if (!pubspec.existsSync()) return; // e.g. running from a published archive.
     final match = RegExp(
@@ -207,7 +207,7 @@ void main() {
       multiLine: true,
     ).firstMatch(pubspec.readAsStringSync());
     expect(match, isNotNull);
-    expect(match!.group(1), ezAgentVersion);
+    expect(match!.group(1), ezAcpVersion);
   });
 
   test('ClaudeAgent rejects non-positive timeouts', () {

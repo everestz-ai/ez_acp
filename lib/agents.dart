@@ -2,7 +2,7 @@
 ///
 /// This library performs no I/O and imports nothing, so host applications
 /// can depend on it without pulling in `dart:io` or process adapters (see
-/// `package:ez_agent/host.dart` for those). Authentication stays inside
+/// `package:ez_acp/host.dart` for those). Authentication stays inside
 /// the official Claude Code and Codex CLIs; nothing here handles
 /// credentials.
 ///
@@ -17,9 +17,9 @@ library;
 // are treated as immutable, so it warns on the equality overrides.
 // ignore_for_file: avoid_equals_and_hash_code_on_mutable_classes
 
-/// The ez_agent package version, reported to Codex during `initialize`.
+/// The ez_acp package version, reported to Codex during `initialize`.
 /// Keep in sync with `version` in pubspec.yaml (enforced by a test).
-const ezAgentVersion = '0.1.0';
+const ezAcpVersion = '0.1.0';
 
 /// The local coding-agent runtimes available through this package.
 enum AgentRuntime {

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:ez_agent/host.dart';
+import 'package:ez_acp/host.dart';
 
 /// Starts the JSON-lines agent host for the current directory.
 ///

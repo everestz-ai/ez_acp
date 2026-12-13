@@ -1,4 +1,4 @@
-# ez_agent
+# ez_acp
 
 Drive the official [Claude Code](https://claude.com/product/claude-code) and
 [Codex](https://openai.com/codex/) CLIs on the user's machine over JSON-lines
@@ -12,7 +12,7 @@ IPC — with the user's own login, kept entirely inside those CLIs.
   only on Windows), stdout carries only protocol frames, and processes,
   sessions, lines, and timeouts are all bounded.
 
-> **Not affiliated.** `ez_agent` is an independent project and is not
+> **Not affiliated.** `ez_acp` is an independent project and is not
 > affiliated with, sponsored, or endorsed by Anthropic or OpenAI. Claude Code
 > and Codex are trademarks of Anthropic and OpenAI respectively. You install
 > and sign in to the official CLIs yourself; this package only starts them.
@@ -21,16 +21,16 @@ IPC — with the user's own login, kept entirely inside those CLIs.
 
 ```yaml
 dependencies:
-  ez_agent: ^0.1.0
+  ez_acp: ^0.1.0
 ```
 
 Until the first pub.dev release, depend on the repository directly:
 
 ```yaml
 dependencies:
-  ez_agent:
+  ez_acp:
     git:
-      url: https://github.com/everestz-ai/ez_agent.git
+      url: https://github.com/everestz-ai/ez_acp.git
 ```
 
 Requires Dart `^3.14.0`. Host adapters need a platform with `dart:io`
@@ -41,8 +41,8 @@ process support (Linux, macOS, Windows — not web); the IPC models in
 
 | Import | Contents |
 | --- | --- |
-| `package:ez_agent/agents.dart` | Dependency-free IPC models: `AgentRuntime`, `AgentModel`, `AgentCatalog`, `AgentSelection`, `AgentAccess`, `AgentMode`, `AgentEvent`. |
-| `package:ez_agent/host.dart` | `runAgentHost`, `AgentHost`, and the `ClaudeAgent` / `CodexAgent` adapters behind the `LocalAgent` interface. |
+| `package:ez_acp/agents.dart` | Dependency-free IPC models: `AgentRuntime`, `AgentModel`, `AgentCatalog`, `AgentSelection`, `AgentAccess`, `AgentMode`, `AgentEvent`. |
+| `package:ez_acp/host.dart` | `runAgentHost`, `AgentHost`, and the `ClaudeAgent` / `CodexAgent` adapters behind the `LocalAgent` interface. |
 
 ## Requirements
 
@@ -60,7 +60,7 @@ Run the JSON-lines host process for a workspace root (see
 ```dart
 import 'dart:io';
 
-import 'package:ez_agent/host.dart';
+import 'package:ez_acp/host.dart';
 
 Future<void> main() async {
   exitCode = await runAgentHost(Directory.current.path);

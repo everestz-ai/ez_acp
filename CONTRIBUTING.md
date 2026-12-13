@@ -1,4 +1,4 @@
-# Contributing to ez_agent
+# Contributing to ez_acp
 
 Thanks for your interest in contributing. This guide covers everything you
 need to get a change merged.
@@ -22,7 +22,7 @@ These are hard constraints of the project, not style preferences:
   and timeouts. Pending approvals are denied when a session stops.
 - **No real CLIs in tests.** Tests inject fake process starters
   (`ClaudeProcessStarter` / `CodexProcessStarter`). The single opt-in
-  real-CLI catalog test (`EZ_AGENT_TEST_CLAUDE_CATALOG=1`) is the only
+  real-CLI catalog test (`EZ_ACP_TEST_CLAUDE_CATALOG=1`) is the only
   exception.
 - Keep the package independent of Flutter and of any host application.
   `lib/agents.dart` must stay dependency-free and free of I/O.
@@ -53,7 +53,7 @@ dart pub publish --dry-run
   keep them passing and extend the pattern when you touch error paths.
 - Add a `CHANGELOG.md` entry under `Unreleased`.
 - If you bump the version, update **both** `version` in `pubspec.yaml`
-  and `ezAgentVersion` in `lib/agents.dart` — a test enforces that they
+  and `ezAcpVersion` in `lib/agents.dart` — a test enforces that they
   match.
 - Keep the diff focused: one change per PR, no drive-by reformatting.
 

@@ -1,4 +1,4 @@
-import 'package:ez_agent/agents.dart';
+import 'package:ez_acp/agents.dart';
 
 /// Structured interface to an unmodified, locally authenticated coding CLI.
 ///

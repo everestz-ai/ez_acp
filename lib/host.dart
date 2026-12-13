@@ -7,7 +7,7 @@
 /// - Construct `ClaudeAgent` or `CodexAgent` and drive them in-process
 ///   (see `example/embedded.dart`).
 ///
-/// Import `package:ez_agent/agents.dart` instead if you only need the
+/// Import `package:ez_acp/agents.dart` instead if you only need the
 /// dependency-free IPC models and never start a CLI. This library requires
 /// a platform with `dart:io` process support (not web).
 library;

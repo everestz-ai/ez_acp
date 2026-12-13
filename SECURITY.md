@@ -9,7 +9,7 @@ Only the latest published `0.x` release line receives security fixes.
 
 Please report suspected vulnerabilities **privately** via GitHub Private
 Vulnerability Reporting:
-<https://github.com/everestz-ai/ez_agent/security/advisories/new>
+<https://github.com/everestz-ai/ez_acp/security/advisories/new>
 (that link requires signing in to GitHub). Do not open a public issue for
 a security report.
 
